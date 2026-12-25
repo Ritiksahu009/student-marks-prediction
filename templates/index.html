@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f2f2f2; }
+        header { background: #333; color: white; text-align: center; padding: 20px; }
+        nav { background: #666; text-align: center; padding: 10px; }
+        nav a { color: white; text-decoration: none; margin: 0 12px; }
+        nav a:hover { text-decoration: underline; }
+        main { width: 90%; max-width: 500px; margin: 30px auto; }
+        .form-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px lightgray; }
+        label { display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold; }
+        select, input { width: 100%; padding: 10px; box-sizing: border-box; }
+        button { width: 100%; margin-top: 20px; padding: 12px; background: green; color: white; border: none; font-size: 16px; cursor: pointer; }
+        button:hover { background: darkgreen; }
+        .result { text-align: center; margin-top: 20px; padding: 15px; background: white; border-radius: 10px; color: blue; }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Performance Prediction</h1>
+        <p>Enter Student Details to Predict Math Score</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/project">Project</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <div class="form-container">
+            <form action="/predict" method="POST">
+
+                <label>Gender:</label>
+                <select name="gender" required>
+                    <option value="0">Female</option>
+                    <option value="1">Male</option>
+                </select>
+
+                <label>Race:</label>
+                <select name="race" required>
+                    <option value="1">Group A</option>
+                    <option value="2">Group B</option>
+                    <option value="3">Group C</option>
+                    <option value="4">Group D</option>
+                    <option value="5">Group E</option>
+                </select>
+
+                <label>Parent Education:</label>
+                <select name="parent_edu" required>
+                    <option value="1">Some High School</option>
+                    <option value="2">High School</option>
+                    <option value="3">Some College</option>
+                    <option value="4">Associate's Degree</option>
+                    <option value="5">Bachelor's Degree</option>
+                    <option value="6">Master's Degree</option>
+                </select>
+
+                <label>Lunch:</label>
+                <select name="lunch" required>
+                    <option value="0">Free/Reduced</option>
+                    <option value="1">Standard</option>
+                </select>
+
+                <label>Test Preparation:</label>
+                <select name="test_prep" required>
+                    <option value="0">None</option>
+                    <option value="1">Completed</option>
+                </select>
+
+                <label>Reading Score (0-100):</label>
+                <input type="number" name="reading" min="0" max="100" required>
+
+                <label>Writing Score (0-100):</label>
+                <input type="number" name="writing" min="0" max="100" required>
+
+                <button type="submit">Predict Math Score</button>
+
+            </form>
+        </div>
+
+        {% if prediction is defined %}
+        <div class="result">
+            <h2>Predicted Math Score: {{ prediction }}</h2>
+        </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History</title>
+</head>
+
+<body>
+
+    <h1>Prediction History</h1>
+
+    <p>Here you can see previous student predictions.</p>
+
+    <table border="1">
+
+        <tr>
+            <th>Gender</th>
+            <th>Reading Score</th>
+            <th>Writing Score</th>
+            <th>Predicted Math Score</th>
+        </tr>
+
+        {% for student in history %}
+        <tr>
+            <td>{{ student.gender }}</td>
+            <td>{{ student.reading }}</td>
+            <td>{{ student.writing }}</td>
+            <td>{{ student.prediction }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Go to Home</a>
+
+</body>
+</html>
